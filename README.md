@@ -1,34 +1,17 @@
-# GameForge AI — Browser-first starter
+# Weekly workflow (free/manual starter)
 
-A free, browser-first starter workspace for planning, building, testing and approving HTML5 games.
+## Every week
+1. Write one original game idea in the dashboard.
+2. Ask ChatGPT to generate a self-contained HTML5 game using the idea and requirements.
+3. Save the generated file in a new folder under `games/`.
+4. Open the HTML file in Chrome and test keyboard, touch, restart, scoring and resizing.
+5. Test on a phone as well as desktop.
+6. Review assets, text, sound and code for originality and licensing.
+7. Only after your own review, record approval in the dashboard.
+8. Check CrazyGames' current developer documentation and submit manually if the game meets its requirements.
 
-## Important
-- This starter does **not** call a paid AI API or publish games automatically.
-- The dashboard tracks ideas and your approval locally in the browser.
-- CrazyGames submission remains a manual step after checking its current developer requirements and review process.
-- Keep passwords, API keys and private tokens out of this repository.
+## Future automation
+GitHub Actions can run scheduled repository tasks, but it cannot create quality games by itself. A genuinely autonomous AI coding workflow generally needs an AI model service, and many API services charge for usage. Do not add API keys until the cost and permissions are understood. Never commit secrets to GitHub.
 
-## Project structure
-- `dashboard/index.html` — local project dashboard
-- `games/game-001/index.html` — playable sample game (Neon Dodge)
-- `automation/README.md` — safe weekly workflow and future automation notes
-
-## Run it
-1. Download and extract this ZIP.
-2. Open `dashboard/index.html` in Chrome.
-3. Click **Play sample game** to try the included game.
-4. Use the dashboard to track the weekly idea and approval status.
-
-No software installation or server is required for this starter.
-
-## Upload to your GitHub repository
-Open `https://github.com/adiverse-ai/GameForge-AI`
-1. Choose **Add file → Upload files**.
-2. Extract this ZIP on your computer first.
-3. Drag the *contents* of the extracted `GameForge-AI` folder into GitHub's upload area.
-4. Commit the files to the `main` branch.
-
-GitHub's web editor (`github.dev`) is useful for editing files, but it does not run a full local development server. The sample game can be opened directly in Chrome after extracting the ZIP.
-
-## Weekly approval workflow
-See `automation/README.md`. The intended flow is: plan → build → test → preview → human approval → manual submission.
+## Approval rule
+No workflow should publish or submit a game without an explicit human approval step.
