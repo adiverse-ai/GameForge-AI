@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Neon Dodge — GameForge AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d19;color:#eef7ff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+.wrap{width:min(94vw,620px);text-align:center}.hud{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px;color:#9fdfff}
+canvas{width:100%;height:auto;aspect-ratio:3/4;background:linear-gradient(#101d36,#080d19);border:1px solid #254c72;border-radius:15px;touch-action:none;display:block}
+button{margin:12px 5px 0;padding:12px 20px;border:0;border-radius:10px;background:#39d98a;color:#052015;font-weight:800;font-size:15px}
+small{color:#91a6c5;display:block;margin-top:10px}
+</style></head><body><div class="wrap"><h2>NEON DODGE</h2><div class="hud"><span>Score: <b id="score">0</b></span><span>Best: <b id="best">0</b></span></div><canvas id="game" width="450" height="600" aria-label="Neon Dodge game"></canvas><button id="start">Start game</button><small>Move with ← → or A / D. On mobile, drag your finger left or right.</small></div>
+<script>
+(()=>{const c=document.getElementById('game'),x=c.getContext('2d'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),btn=document.getElementById('start');let player,blocks,score,best=+(localStorage.neonBest||0),running=false,over=false,keys={},last=0,spawn=0;
+bestEl.textContent=best;
+function reset(){player={x:210,y:530,w:42,h:42};blocks=[];score=0;spawn=0;last=0;running=true;over=false;btn.textContent='Restart';requestAnimationFrame(loop)}
+function rect(a,color){x.fillStyle=color;x.shadowColor=color;x.shadowBlur=14;x.fillRect(a.x,a.y,a.w,a.h);x.shadowBlur=0}
+function loop(t){if(!running)return;let dt=Math.min((t-last)/16.67||1,2);last=t;score+=dt*.12;scoreEl.textContent=Math.floor(score);spawn+=dt;if(spawn>34){spawn=0;blocks.push({x:Math.random()*400,y:-35,w:24+Math.random()*30,h:24+Math.random()*28,s:2+Math.random()*2+score/350})}
+if(keys.ArrowLeft||keys.a)player.x-=5*dt;if(keys.ArrowRight||keys.d)player.x+=5*dt;player.x=Math.max(0,Math.min(450-player.w,player.x));
+for(const b of blocks)b.y+=b.s*dt;blocks=blocks.filter(b=>b.y<630);
+for(const b of blocks)if(player.x<b.x+b.w&&player.x+player.w>b.x&&player.y<b.y+b.h&&player.y+player.h>b.y){running=false;over=true;best=Math.max(best,Math.floor(score));localStorage.neonBest=best;bestEl.textContent=best;btn.textContent='Play again'}
+x.clearRect(0,0,450,600);x.strokeStyle='#172b49';for(let y=0;y<600;y+=40){x.beginPath();x.moveTo(0,y);x.lineTo(450,y);x.stroke()}for(const b of blocks)rect(b,'#ff4f85');rect(player,'#42e6ff');
+if(!running&&over){x.fillStyle='rgba(0,0,0,.62)';x.fillRect(0,0,450,600);x.fillStyle='white';x.textAlign='center';x.font='bold 38px system-ui';x.fillText('GAME OVER',225,275);x.font='20px system-ui';x.fillText('Score: '+Math.floor(score),225,315)}
+if(running)requestAnimationFrame(loop)}
+addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});addEventListener('keyup',e=>keys[e.key]=false);
+function move(e){const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;player.x=(p.clientX-r.left)/r.width*450-player.w/2}
+c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')move(e)});c.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});btn.onclick=reset;
+x.fillStyle='#42e6ff';x.font='20px system-ui';x.textAlign='center';x.fillText('Press Start to play',225,300);
+})();
+</script></body></html>
